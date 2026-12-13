@@ -33,6 +33,26 @@ function projectArtifacts(project: Project): Artifact[] {
   )
 }
 
+/**
+ * Rendered in the body rather than through `meta`: the ad script injects its own
+ * tags into the head, which React then mistakes for this one when hydrating.
+ */
+function structuredData(project: Project): string {
+  const image = project.image?.url
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title,
+    description: project.description,
+    url: `${SITE_URL}/projects/${project.slug}`,
+    ...(image ? { image } : {}),
+    ...(project.techStack?.length
+      ? { keywords: project.techStack.join(', ') }
+      : {}),
+    author: { '@type': 'Person', name: 'David Emmanuel', url: SITE_URL },
+  }).replace(/</g, '\\u003c')
+}
+
 export function meta({ data }: Route.MetaArgs) {
   if (!data?.project) return [{ title: 'Project Not Found' }]
 
@@ -53,24 +73,6 @@ export function meta({ data }: Route.MetaArgs) {
       content: image ? 'summary_large_image' : 'summary',
     },
     ...(image ? [{ property: 'og:image', content: image }] : []),
-    {
-      'script:ld+json': {
-        '@context': 'https://schema.org',
-        '@type': 'CreativeWork',
-        name: project.title,
-        description: project.description,
-        url,
-        ...(image ? { image } : {}),
-        ...(project.techStack?.length
-          ? { keywords: project.techStack.join(', ') }
-          : {}),
-        author: {
-          '@type': 'Person',
-          name: 'David Emmanuel',
-          url: SITE_URL,
-        },
-      },
-    },
   ]
 }
 
@@ -135,6 +137,10 @@ export default function ProjectPage({ loaderData }: Route.ComponentProps) {
       <Header />
       <main className='container mx-auto px-4 py-24'>
         <article className='max-w-4xl mx-auto'>
+          <script
+            type='application/ld+json'
+            dangerouslySetInnerHTML={{ __html: structuredData(project) }}
+          />
           <Link
             to='/projects'
             className='inline-block text-blue-400 hover:text-blue-300 mb-8'
