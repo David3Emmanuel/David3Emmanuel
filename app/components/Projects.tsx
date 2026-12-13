@@ -24,7 +24,6 @@ export default function Projects({ projects }: { projects: Project[] }) {
               liveLinks={project.liveLinks}
               techStack={project.techStack}
               timeline={project.timeline}
-              status={project.status}
               role={project.role}
               features={project.features}
               image={project.image?.url}

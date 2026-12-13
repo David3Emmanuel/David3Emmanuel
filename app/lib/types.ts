@@ -65,7 +65,6 @@ export interface Project {
   writeUp?: { title: string; slug: string } | null
   techStack: string[]
   timeline?: string
-  status?: string
   role?: string
   category?: ProjectCategory
   featured?: boolean
