@@ -147,6 +147,7 @@ export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
                   title={project.title}
                   description={project.description}
                   demo={project.demo}
+                  liveLinks={project.liveLinks}
                   techStack={project.techStack}
                   timeline={project.timeline}
                   status={project.status}
