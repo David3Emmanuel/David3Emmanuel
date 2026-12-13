@@ -209,7 +209,10 @@ export async function submitComment(
   if (!response.ok) throw new Error('Failed to submit comment')
 }
 
-const PROJECTS_POPULATE = { 'populate[0]': 'image' }
+const PROJECTS_POPULATE = {
+  'populate[0]': 'image',
+  'populate[1]': 'liveLinks',
+}
 
 export async function fetchFeaturedProjects(limit = 6): Promise<Project[]> {
   const params = new URLSearchParams({
@@ -268,7 +271,7 @@ export async function fetchProjectBySlug(
 ): Promise<Project | null> {
   const params = new URLSearchParams({
     ...PROJECTS_POPULATE,
-    'populate[1]': 'writeUp',
+    'populate[2]': 'writeUp',
     'filters[slug][$eq]': slug,
   })
 

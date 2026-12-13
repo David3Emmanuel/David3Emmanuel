@@ -42,6 +42,12 @@ export interface PostStat {
 
 export type ProjectCategory = 'ai-ml' | 'fullstack' | 'tools' | 'research'
 
+export interface ProjectLink {
+  id: number
+  label: string
+  url: string
+}
+
 export interface Project {
   id: number
   documentId?: string
@@ -49,6 +55,7 @@ export interface Project {
   title: string
   description: string
   demo?: string
+  liveLinks?: ProjectLink[]
   github?: string
   video?: string
   package?: string

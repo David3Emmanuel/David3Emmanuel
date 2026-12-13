@@ -18,6 +18,11 @@ interface Artifact {
 function projectArtifacts(project: Project): Artifact[] {
   const artifacts: Array<Omit<Artifact, 'href'> & { href?: string | null }> = [
     { label: 'Live demo', detail: 'Try it yourself', href: project.demo },
+    ...(project.liveLinks ?? []).map((link) => ({
+      label: link.label,
+      detail: 'Try it yourself',
+      href: link.url,
+    })),
     { label: 'Demo video', detail: 'See it in action', href: project.video },
     {
       label: 'Write-up',
@@ -185,7 +190,7 @@ export default function ProjectPage({ loaderData }: Route.ComponentProps) {
                   const internal = artifact.href.startsWith('/')
                   return (
                     <a
-                      key={artifact.label}
+                      key={`${artifact.label}-${artifact.href}`}
                       href={artifact.href}
                       {...(internal
                         ? {}

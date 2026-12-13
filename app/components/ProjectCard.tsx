@@ -1,10 +1,12 @@
 import { Link } from 'react-router'
+import type { ProjectLink } from '../lib/types'
 
 interface ProjectCardProps {
   slug?: string
   title: string
   description: string
   demo?: string
+  liveLinks?: ProjectLink[]
   github?: string
   techStack: string[]
   timeline?: string
@@ -19,6 +21,7 @@ export default function ProjectCard({
   title,
   description,
   demo,
+  liveLinks,
   github,
   techStack,
   timeline,
@@ -27,6 +30,11 @@ export default function ProjectCard({
   features,
   image,
 }: ProjectCardProps) {
+  const demos = [
+    ...(demo ? [{ label: 'View Demo', url: demo }] : []),
+    ...(liveLinks ?? []),
+  ]
+
   return (
     <div className='group bg-gray-900/50 border border-gray-800 rounded-lg overflow-hidden hover:border-blue-500/50 transition-all duration-300'>
       {' '}
@@ -101,14 +109,15 @@ export default function ProjectCard({
         </div>
 
         <div className='mt-4 flex flex-wrap gap-2'>
-          {demo && (
+          {demos.map((link) => (
             <a
-              href={demo}
+              key={`${link.label}-${link.url}`}
+              href={link.url}
               target='_blank'
               rel='noopener noreferrer'
               className='inline-flex items-center px-3 py-2 text-sm font-medium rounded-md bg-blue-600 hover:bg-blue-700 text-white transition-colors'
             >
-              View Demo
+              {link.label}
               <svg
                 className='w-4 h-4 ml-2'
                 fill='none'
@@ -124,7 +133,7 @@ export default function ProjectCard({
                 ></path>
               </svg>
             </a>
-          )}
+          ))}
 
           {github && (
             <a
