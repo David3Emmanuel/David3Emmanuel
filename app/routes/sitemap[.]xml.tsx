@@ -1,4 +1,9 @@
-import { fetchAllCategories, fetchAllTags, fetchBlogPosts } from '~/lib/strapi'
+import {
+  fetchAllCategories,
+  fetchAllProjects,
+  fetchAllTags,
+  fetchBlogPosts,
+} from '~/lib/strapi'
 import { env } from '~/lib/env'
 import type { Route } from './+types/sitemap[.]xml'
 
@@ -18,10 +23,11 @@ interface SitemapUrl {
 }
 
 export async function loader({}: Route.LoaderArgs) {
-  const [{ posts }, categories, tags] = await Promise.all([
+  const [{ posts }, categories, tags, projects] = await Promise.all([
     fetchBlogPosts(1, 100),
     fetchAllCategories(),
     fetchAllTags(),
+    fetchAllProjects(),
   ])
 
   const domain = env.SITE_URL.replace(/\/$/, '')
@@ -31,9 +37,18 @@ export async function loader({}: Route.LoaderArgs) {
     { loc: `${domain}/projects`, changefreq: 'monthly', priority: '0.9' },
     { loc: `${domain}/blog`, changefreq: 'weekly', priority: '0.9' },
     { loc: `${domain}/newsletter`, changefreq: 'monthly', priority: '0.5' },
+    ...projects
+      .filter((project) => project.slug)
+      .map((project) => ({
+        loc: `${domain}/projects/${project.slug}`,
+        changefreq: 'monthly',
+        priority: '0.8',
+      })),
     ...posts.map((post) => ({
       loc: `${domain}/blog/${post.slug}`,
-      lastmod: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
+      lastmod: post.publishedAt
+        ? new Date(post.publishedAt).toISOString()
+        : undefined,
       changefreq: 'yearly',
       priority: '0.8',
     })),
@@ -57,7 +72,7 @@ ${urls
     <loc>${xmlEscape(url.loc)}</loc>${url.lastmod ? `\n    <lastmod>${url.lastmod}</lastmod>` : ''}${
       url.changefreq ? `\n    <changefreq>${url.changefreq}</changefreq>` : ''
     }${url.priority ? `\n    <priority>${url.priority}</priority>` : ''}
-  </url>`
+  </url>`,
   )
   .join('\n')}
 </urlset>`
