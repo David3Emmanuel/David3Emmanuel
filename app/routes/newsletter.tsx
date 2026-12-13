@@ -12,7 +12,7 @@ export function meta({}: Route.MetaArgs) {
     {
       name: 'description',
       content:
-        'One email when David Emmanuel publishes a new post. No digest, no marketing.',
+        'An email when David Emmanuel publishes a post, launches a project or updates one. No digest, no marketing.',
     },
   ]
 }
@@ -43,7 +43,8 @@ export default function NewsletterPage({ loaderData }: Route.ComponentProps) {
         <div className='max-w-2xl mx-auto'>
           <h1 className='text-4xl md:text-5xl font-bold mb-4'>Newsletter</h1>
           <p className='text-xl text-gray-400 mb-10'>
-            One email when I publish something new. That's the whole promise.
+            One email when I publish a post, launch a project or add something
+            new to one. That's the whole promise.
           </p>
 
           <NewsletterSignup source='newsletter-page' className='mb-10' />
@@ -59,7 +60,7 @@ export default function NewsletterPage({ loaderData }: Route.ComponentProps) {
               email has an unsubscribe link, and the address is never shared.
             </p>
             <p>
-              Prefer a feed? The same posts are at{' '}
+              Prefer a feed? The posts are also at{' '}
               <a href='/rss.xml' className='text-blue-400 hover:text-blue-300'>
                 /rss.xml
               </a>

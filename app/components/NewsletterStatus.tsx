@@ -9,7 +9,7 @@ const copy: Record<
 > = {
   confirm: {
     title: 'Confirm your subscription',
-    body: 'Press the button and you will get one email each time I publish a new post.',
+    body: 'Press the button and you will get an email when I publish a post, launch a project or add something new to one.',
     tone: 'text-white',
     button: 'Confirm subscription',
   },
@@ -21,7 +21,7 @@ const copy: Record<
   },
   confirmed: {
     title: "You're on the list",
-    body: 'Every new post will land in your inbox. One email per post, nothing else.',
+    body: 'New posts, projects and project updates will land in your inbox. Nothing else.',
     tone: 'text-green-400',
   },
   unsubscribed: {

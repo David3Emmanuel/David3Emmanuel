@@ -21,11 +21,11 @@ export default function NewsletterSignup({
       className={`bg-gray-900/60 border border-gray-800 rounded-lg p-6 md:p-8 ${className}`}
     >
       <h2 className='text-xl md:text-2xl font-bold text-white mb-2'>
-        Get new posts by email
+        Get new posts and projects by email
       </h2>
       <p className='text-gray-400 text-sm md:text-base mb-6 max-w-xl'>
-        One email when I publish something new. No digest, no marketing, no
-        forwarding your address anywhere.
+        One email when I publish a post, launch a project or add something new
+        to one. No digest, no marketing, no forwarding your address anywhere.
       </p>
 
       {result?.ok ? (
