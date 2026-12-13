@@ -1,5 +1,6 @@
 import { redirect } from 'react-router'
 import type { Route } from './+types/preview'
+import { previewCookieHeader } from '../lib/preview.server'
 
 export async function loader({ request }: Route.LoaderArgs) {
   const requestUrl = new URL(request.url)
@@ -12,9 +13,7 @@ export async function loader({ request }: Route.LoaderArgs) {
   }
 
   const isDraft = status !== 'published'
-  const cookie = isDraft
-    ? 'preview_mode=draft; Path=/; HttpOnly; SameSite=Lax'
-    : 'preview_mode=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0'
+  const cookie = await previewCookieHeader(isDraft)
 
   return redirect(redirectTo || '/', {
     headers: { 'Set-Cookie': cookie },
