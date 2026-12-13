@@ -1,4 +1,7 @@
+import { Link } from 'react-router'
+
 interface ProjectCardProps {
+  slug?: string
   title: string
   description: string
   demo?: string
@@ -12,6 +15,7 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({
+  slug,
   title,
   description,
   demo,
@@ -36,7 +40,18 @@ export default function ProjectCard({
         </div>
       )}
       <div className='p-6'>
-        <h3 className='text-xl font-bold text-white mb-2'>{title}</h3>
+        <h3 className='text-xl font-bold text-white mb-2'>
+          {slug ? (
+            <Link
+              to={`/projects/${slug}`}
+              className='hover:text-blue-400 transition-colors'
+            >
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
+        </h3>
         <p className='text-gray-400 mb-4'>{description}</p>
 
         <div className='mb-4'>

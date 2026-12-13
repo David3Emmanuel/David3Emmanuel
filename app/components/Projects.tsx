@@ -17,6 +17,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
           {projects.map((project) => (
             <ProjectCard
               key={project.id}
+              slug={project.slug}
               title={project.title}
               description={project.description}
               demo={project.demo}
