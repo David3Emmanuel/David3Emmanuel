@@ -27,7 +27,9 @@ export async function action({ request }: Route.ActionArgs) {
   const formData = await request.formData()
 
   if (formData.get('intent') === 'newsletter') {
-    return data({ newsletter: await handleNewsletterSubmission(formData) })
+    return data({
+      newsletter: await handleNewsletterSubmission(request, formData),
+    })
   }
 
   return data({ error: 'Unknown action.' }, { status: 400 })

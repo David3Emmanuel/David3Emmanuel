@@ -397,11 +397,17 @@ async function strapiError(response: Response): Promise<string> {
 export async function subscribeToNewsletter(
   email: string,
   source: string,
+  visitorIp: string,
 ): Promise<NewsletterResult> {
   try {
     const response = await fetch(`${STRAPI_URL}/api/newsletter/subscribe`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        // Lets Strapi limit each visitor, instead of all of them together.
+        'x-client-ip': visitorIp,
+        'x-preview-secret': process.env.PREVIEW_SECRET ?? '',
+      },
       body: JSON.stringify({ email, source }),
     })
 
@@ -422,6 +428,7 @@ export async function confirmSubscription(
     const params = new URLSearchParams({ token })
     const response = await fetch(
       `${STRAPI_URL}/api/newsletter/confirm?${params}`,
+      { method: 'POST' },
     )
     if (response.ok) return { ok: true, status: 'confirmed' }
     return { ok: false, error: await strapiError(response) }
@@ -437,6 +444,7 @@ export async function unsubscribeFromNewsletter(
     const params = new URLSearchParams({ token })
     const response = await fetch(
       `${STRAPI_URL}/api/newsletter/unsubscribe?${params}`,
+      { method: 'POST' },
     )
     if (response.ok) return { ok: true, status: 'unsubscribed' }
     return { ok: false, error: await strapiError(response) }

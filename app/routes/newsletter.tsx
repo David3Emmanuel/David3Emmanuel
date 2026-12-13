@@ -25,7 +25,9 @@ export async function action({ request }: Route.ActionArgs) {
   const formData = await request.formData()
 
   if (formData.get('intent') === 'newsletter') {
-    return data({ newsletter: await handleNewsletterSubmission(formData) })
+    return data({
+      newsletter: await handleNewsletterSubmission(request, formData),
+    })
   }
 
   return data({ error: 'Unknown action.' }, { status: 400 })
@@ -53,7 +55,7 @@ export default function NewsletterPage({ loaderData }: Route.ComponentProps) {
               me.
             </p>
             <p>
-              Subscribing costs nothing and takes one click to confirm. Every
+              Subscribing is free, and you confirm it from your inbox. Every
               email has an unsubscribe link, and the address is never shared.
             </p>
             <p>

@@ -1,11 +1,24 @@
-import { Link } from 'react-router'
+import { Form, Link, useNavigation } from 'react-router'
 
-export type NewsletterStatusKind = 'confirmed' | 'unsubscribed' | 'invalid'
+export type NewsletterStatusKind =
+  'confirm' | 'confirmed' | 'unsubscribe' | 'unsubscribed' | 'invalid'
 
 const copy: Record<
   NewsletterStatusKind,
-  { title: string; body: string; tone: string }
+  { title: string; body: string; tone: string; button?: string }
 > = {
+  confirm: {
+    title: 'Confirm your subscription',
+    body: 'Press the button and you will get one email each time I publish a new post.',
+    tone: 'text-white',
+    button: 'Confirm subscription',
+  },
+  unsubscribe: {
+    title: 'Unsubscribe?',
+    body: 'Press the button and you will not get any more newsletter emails.',
+    tone: 'text-white',
+    button: 'Unsubscribe',
+  },
   confirmed: {
     title: "You're on the list",
     body: 'Every new post will land in your inbox. One email per post, nothing else.',
@@ -13,7 +26,7 @@ const copy: Record<
   },
   unsubscribed: {
     title: 'You have been unsubscribed',
-    body: "No more newsletter emails. You can subscribe again from the blog whenever you like.",
+    body: 'No more newsletter emails. You can subscribe again from the blog whenever you like.',
     tone: 'text-gray-300',
   },
   invalid: {
@@ -29,6 +42,7 @@ export default function NewsletterStatus({
   state: NewsletterStatusKind
 }) {
   const content = copy[state]
+  const submitting = useNavigation().state === 'submitting'
 
   return (
     <div className='bg-gray-900/60 border border-gray-800 rounded-lg p-8 text-center'>
@@ -37,20 +51,32 @@ export default function NewsletterStatus({
       </h1>
       <p className='text-gray-400 mb-8 max-w-md mx-auto'>{content.body}</p>
 
-      <div className='flex flex-wrap gap-3 justify-center'>
-        <Link
-          to='/blog'
-          className='px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-sm font-medium text-white transition-colors'
-        >
-          Read the blog
-        </Link>
-        <Link
-          to='/newsletter'
-          className='px-5 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-sm font-medium text-white transition-colors'
-        >
-          Newsletter page
-        </Link>
-      </div>
+      {content.button ? (
+        <Form method='post'>
+          <button
+            type='submit'
+            disabled={submitting}
+            className='px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-sm font-medium text-white transition-colors'
+          >
+            {content.button}
+          </button>
+        </Form>
+      ) : (
+        <div className='flex flex-wrap gap-3 justify-center'>
+          <Link
+            to='/blog'
+            className='px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-sm font-medium text-white transition-colors'
+          >
+            Read the blog
+          </Link>
+          <Link
+            to='/newsletter'
+            className='px-5 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-sm font-medium text-white transition-colors'
+          >
+            Newsletter page
+          </Link>
+        </div>
+      )}
     </div>
   )
 }

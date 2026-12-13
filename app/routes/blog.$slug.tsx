@@ -88,7 +88,9 @@ export async function action({ request, params }: Route.ActionArgs) {
   const intent = formData.get('intent')
 
   if (intent === 'newsletter') {
-    return data({ newsletter: await handleNewsletterSubmission(formData) })
+    return data({
+      newsletter: await handleNewsletterSubmission(request, formData),
+    })
   }
 
   if (intent === 'comment') {
