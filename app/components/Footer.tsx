@@ -64,12 +64,12 @@ export default function Footer({ profile }: { profile?: Profile | null }) {
             >
               Skills
             </a>
-            <a
-              href={anchor('#projects')}
+            <Link
+              to='/projects'
               className='text-gray-400 hover:text-blue-400 transition-colors'
             >
               Projects
-            </a>
+            </Link>
             <a
               href={anchor('#experience')}
               className='text-gray-400 hover:text-blue-400 transition-colors'

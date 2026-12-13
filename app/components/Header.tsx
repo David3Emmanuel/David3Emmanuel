@@ -33,7 +33,7 @@ export default function Header() {
     ? [
         { label: 'About', href: '#about' },
         { label: 'Skills', href: '#skills' },
-        { label: 'Projects', href: '#projects' },
+        { label: 'Projects', href: '/projects' },
         { label: 'Experience', href: '#experience' },
       ]
     : [

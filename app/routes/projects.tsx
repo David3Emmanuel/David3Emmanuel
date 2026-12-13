@@ -59,6 +59,8 @@ function pageHref(page: number, category: string) {
 export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
   const { projects, total, page, pageSize, category, profile } = loaderData
   const pageCount = Math.max(1, Math.ceil(total / pageSize))
+  const reworking = total === 0 && category === 'all'
+  const github = profile?.socials?.find((social) => social.icon === 'github')
 
   return (
     <div className='min-h-screen bg-gray-950 text-white'>
@@ -68,10 +70,13 @@ export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
           <div className='flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10'>
             <div>
               <h1 className='text-4xl md:text-5xl font-bold mb-3'>Projects</h1>
-              <p className='text-xl text-gray-400'>
-                {total} projects across computer vision, applied ML, full-stack
-                products, developer tooling and research.
-              </p>
+              {!reworking && (
+                <p className='text-xl text-gray-400'>
+                  {total} {total === 1 ? 'project' : 'projects'} across computer
+                  vision, applied ML, full-stack products, developer tooling and
+                  research.
+                </p>
+              )}
             </div>
             {total > 0 && (
               <p className='text-sm text-gray-500'>
@@ -80,26 +85,54 @@ export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
             )}
           </div>
 
-          <div className='flex gap-2 flex-wrap mb-12'>
-            {CATEGORIES.map((entry) => {
-              const active = entry.value === category
-              return (
-                <Link
-                  key={entry.value}
-                  to={pageHref(1, entry.value)}
-                  className={`px-3 py-1 text-sm rounded-full transition-colors ${
-                    active
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
-                  }`}
-                >
-                  {entry.label}
-                </Link>
-              )
-            })}
-          </div>
+          {!reworking && (
+            <div className='flex gap-2 flex-wrap mb-12'>
+              {CATEGORIES.map((entry) => {
+                const active = entry.value === category
+                return (
+                  <Link
+                    key={entry.value}
+                    to={pageHref(1, entry.value)}
+                    className={`px-3 py-1 text-sm rounded-full transition-colors ${
+                      active
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                    }`}
+                  >
+                    {entry.label}
+                  </Link>
+                )
+              })}
+            </div>
+          )}
 
-          {projects.length === 0 ? (
+          {reworking ? (
+            <div className='max-w-2xl'>
+              <h2 className='text-2xl font-bold mb-3'>
+                Projects are being reworked
+              </h2>
+              <p className='text-gray-400 text-lg mb-8'>
+                I'm polishing my projects and bringing them back one at a time.
+                Until then, you can browse my code or read the blog.
+              </p>
+              <div className='flex flex-wrap gap-4'>
+                <a
+                  href={github?.url ?? 'https://github.com/David3Emmanuel'}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='px-6 py-3 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium transition-colors'
+                >
+                  Browse GitHub
+                </a>
+                <Link
+                  to='/blog'
+                  className='px-6 py-3 rounded-md border border-gray-600 hover:border-blue-500 text-gray-300 hover:text-white font-medium transition-colors'
+                >
+                  Read the blog
+                </Link>
+              </div>
+            </div>
+          ) : projects.length === 0 ? (
             <div className='text-center py-16'>
               <p className='text-gray-400 text-lg'>
                 No projects to show here yet.

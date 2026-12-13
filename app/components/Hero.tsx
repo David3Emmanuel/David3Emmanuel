@@ -43,7 +43,7 @@ export default function Hero({ profile }: { profile: Profile | null }) {
 
             <div className='flex flex-wrap gap-4'>
               <a
-                href='#projects'
+                href='/projects'
                 className='px-8 py-3 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium transition-colors flex items-center'
               >
                 View My Work
@@ -58,7 +58,7 @@ export default function Hero({ profile }: { profile: Profile | null }) {
                     strokeLinecap='round'
                     strokeLinejoin='round'
                     strokeWidth='2'
-                    d='M19 14l-7 7m0 0l-7-7m7 7V3'
+                    d='M14 5l7 7m0 0l-7 7m7-7H3'
                   ></path>
                 </svg>
               </a>
