@@ -2,7 +2,9 @@ import type { Route } from './+types/projects.$slug'
 import { Link, data } from 'react-router'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import NewsletterSignup from '../components/NewsletterSignup'
 import PreviewBanner from '../components/PreviewBanner'
+import { handleNewsletterSubmission } from '../lib/newsletter'
 import { env } from '../lib/env'
 import { isPreviewRequest } from '../lib/preview.server'
 import { fetchProfile, fetchProjectBySlug } from '../lib/strapi'
@@ -98,6 +100,18 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   ])
 
   return data({ project, profile, isPreview }, { status: project ? 200 : 404 })
+}
+
+export async function action({ request }: Route.ActionArgs) {
+  const formData = await request.formData()
+
+  if (formData.get('intent') === 'newsletter') {
+    return data({
+      newsletter: await handleNewsletterSubmission(request, formData),
+    })
+  }
+
+  return data({ error: 'Unknown action.' }, { status: 400 })
 }
 
 export default function ProjectPage({ loaderData }: Route.ComponentProps) {
@@ -232,6 +246,8 @@ export default function ProjectPage({ loaderData }: Route.ComponentProps) {
               </div>
             </section>
           )}
+
+          <NewsletterSignup source='project' className='mb-12' />
 
           <div className='border-t border-gray-800 pt-8'>
             <a
