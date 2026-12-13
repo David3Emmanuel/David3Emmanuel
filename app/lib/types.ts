@@ -45,10 +45,17 @@ export type ProjectCategory = 'ai-ml' | 'fullstack' | 'tools' | 'research'
 export interface Project {
   id: number
   documentId?: string
+  slug?: string
   title: string
   description: string
   demo?: string
   github?: string
+  video?: string
+  package?: string
+  installCommand?: string
+  preprint?: string
+  paper?: string
+  writeUp?: { title: string; slug: string } | null
   techStack: string[]
   timeline?: string
   status?: string
@@ -71,12 +78,7 @@ export interface ExperienceEntry {
   order?: number
 }
 
-export type SocialIcon =
-  | 'github'
-  | 'linkedin'
-  | 'twitter'
-  | 'website'
-  | 'email'
+export type SocialIcon = 'github' | 'linkedin' | 'twitter' | 'website' | 'email'
 
 export interface SocialLink {
   label: string

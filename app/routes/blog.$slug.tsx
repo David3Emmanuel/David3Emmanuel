@@ -13,6 +13,7 @@ import { handleNewsletterSubmission } from '../lib/newsletter'
 import {
   fetchBlogPostBySlug,
   fetchPostStat,
+  fetchProjectByWriteUp,
   fetchComments,
   submitComment,
 } from '../lib/strapi'
@@ -64,13 +65,20 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const cookieHeader = request.headers.get('Cookie') ?? ''
   const isPreview = cookieHeader.includes('preview_mode=draft')
 
-  const [post, postStat, comments] = await Promise.all([
+  const [post, postStat, comments, project] = await Promise.all([
     fetchBlogPostBySlug(slug, isPreview ? 'draft' : undefined),
     fetchPostStat(slug),
     fetchComments(slug),
+    fetchProjectByWriteUp(slug),
   ])
 
-  return { post, likeCount: postStat?.likeCount ?? 0, comments, isPreview }
+  return {
+    post,
+    likeCount: postStat?.likeCount ?? 0,
+    comments,
+    project,
+    isPreview,
+  }
 }
 
 export async function action({ request, params }: Route.ActionArgs) {
@@ -107,7 +115,7 @@ export async function action({ request, params }: Route.ActionArgs) {
 }
 
 export default function BlogPost({ loaderData }: Route.ComponentProps) {
-  const { post, likeCount, comments, isPreview } = loaderData
+  const { post, likeCount, comments, project, isPreview } = loaderData
 
   if (!post) {
     return (
@@ -255,6 +263,20 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
               {post.content}
             </ReactMarkdown>
           </div>
+
+          {project?.slug && (
+            <Link
+              to={`/projects/${project.slug}`}
+              className='block p-4 mb-8 bg-gray-900/50 border border-gray-800 rounded-lg hover:border-blue-500 transition-colors'
+            >
+              <span className='block text-sm text-gray-400'>
+                The project behind this post
+              </span>
+              <span className='block font-medium text-white'>
+                {project.title}
+              </span>
+            </Link>
+          )}
 
           {post.tags.length > 0 && (
             <div className='border-t border-gray-800 pt-8 mb-8'>

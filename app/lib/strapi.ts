@@ -254,6 +254,57 @@ export async function fetchProjectsPage({
   }
 }
 
+export async function fetchProjectBySlug(
+  slug: string,
+  status?: string,
+): Promise<Project | null> {
+  const params = new URLSearchParams({
+    ...PROJECTS_POPULATE,
+    'populate[1]': 'writeUp',
+    'filters[slug][$eq]': slug,
+  })
+
+  if (status === 'draft') {
+    params.set('status', 'draft')
+  }
+
+  const response = await fetch(`${STRAPI_URL}/api/projects?${params}`)
+  if (!response.ok) throw new Error('Failed to fetch project')
+
+  const json: StrapiResponse<Project[]> = await response.json()
+  return json.data[0] ?? null
+}
+
+/** The published project whose write-up is the given blog post, if any. */
+export async function fetchProjectByWriteUp(
+  postSlug: string,
+): Promise<Project | null> {
+  const params = new URLSearchParams({
+    'filters[writeUp][slug][$eq]': postSlug,
+    'pagination[pageSize]': '1',
+  })
+  const response = await fetch(`${STRAPI_URL}/api/projects?${params}`)
+  if (!response.ok) return null
+  const json: StrapiResponse<Project[]> = await response.json()
+  return json.data[0] ?? null
+}
+
+export async function fetchAllProjects(): Promise<Project[]> {
+  const projects: Project[] = []
+  let page = 1
+  let total = 0
+
+  do {
+    const result = await fetchProjectsPage({ page, pageSize: 100 })
+    if (result.projects.length === 0) break
+    projects.push(...result.projects)
+    total = result.total
+    page += 1
+  } while (projects.length < total)
+
+  return projects
+}
+
 export async function fetchExperiences(): Promise<ExperienceEntry[]> {
   const params = new URLSearchParams({
     sort: 'order:asc',
@@ -356,7 +407,9 @@ export async function confirmSubscription(
 ): Promise<NewsletterResult> {
   try {
     const params = new URLSearchParams({ token })
-    const response = await fetch(`${STRAPI_URL}/api/newsletter/confirm?${params}`)
+    const response = await fetch(
+      `${STRAPI_URL}/api/newsletter/confirm?${params}`,
+    )
     if (response.ok) return { ok: true, status: 'confirmed' }
     return { ok: false, error: await strapiError(response) }
   } catch {
@@ -369,7 +422,9 @@ export async function unsubscribeFromNewsletter(
 ): Promise<NewsletterResult> {
   try {
     const params = new URLSearchParams({ token })
-    const response = await fetch(`${STRAPI_URL}/api/newsletter/unsubscribe?${params}`)
+    const response = await fetch(
+      `${STRAPI_URL}/api/newsletter/unsubscribe?${params}`,
+    )
     if (response.ok) return { ok: true, status: 'unsubscribed' }
     return { ok: false, error: await strapiError(response) }
   } catch {
