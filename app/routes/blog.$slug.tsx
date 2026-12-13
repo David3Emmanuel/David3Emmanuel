@@ -6,6 +6,7 @@ import rehypeRaw from 'rehype-raw'
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import PreviewBanner from '../components/PreviewBanner'
 import LikeButton from '../components/LikeButton'
 import CommentSection from '../components/CommentSection'
 import NewsletterSignup from '../components/NewsletterSignup'
@@ -142,11 +143,7 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className='min-h-screen bg-gray-950 text-white'>
-      {isPreview && (
-        <div className='bg-yellow-500 text-gray-900 text-sm text-center py-2 px-4 font-medium'>
-          Draft preview. This content is not yet published
-        </div>
-      )}
+      {isPreview && <PreviewBanner />}
       <Header />
       <main className='container mx-auto px-4 py-24'>
         <article className='max-w-4xl mx-auto'>

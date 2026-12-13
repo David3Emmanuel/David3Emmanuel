@@ -2,6 +2,7 @@ import type { Route } from './+types/projects.$slug'
 import { Link, data } from 'react-router'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import PreviewBanner from '../components/PreviewBanner'
 import { env } from '../lib/env'
 import { isPreviewRequest } from '../lib/preview.server'
 import { fetchProfile, fetchProjectBySlug } from '../lib/strapi'
@@ -128,17 +129,12 @@ export default function ProjectPage({ loaderData }: Route.ComponentProps) {
   const artifacts = projectArtifacts(project)
   const facts = [
     { label: 'Role', value: project.role },
-    { label: 'Status', value: project.status },
     { label: 'Timeline', value: project.timeline },
   ].filter((fact) => fact.value)
 
   return (
     <div className='min-h-screen bg-gray-950 text-white'>
-      {isPreview && (
-        <div className='bg-yellow-500 text-gray-900 text-sm text-center py-2 px-4 font-medium'>
-          Draft preview. This content is not yet published
-        </div>
-      )}
+      {isPreview && <PreviewBanner />}
       <Header />
       <main className='container mx-auto px-4 py-24'>
         <article className='max-w-4xl mx-auto'>

@@ -12,6 +12,7 @@ function previewCookie() {
     path: '/',
     httpOnly: true,
     sameSite: 'lax',
+    maxAge: 60 * 60,
     secrets: [secret],
   })
 }

@@ -14,4 +14,5 @@ export default [
   route('rss.xml', 'routes/rss[.]xml.tsx'),
   route('sitemap.xml', 'routes/sitemap[.]xml.tsx'),
   route('preview', 'routes/preview.tsx'),
+  route('preview/exit', 'routes/preview.exit.tsx'),
 ] satisfies RouteConfig
