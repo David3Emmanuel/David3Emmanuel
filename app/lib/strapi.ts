@@ -16,6 +16,12 @@ import { env } from './env'
 
 const STRAPI_URL = env.STRAPI_URL
 
+/** Strapi only serves drafts to requests that carry the preview secret. */
+function previewHeaders(status?: string): Record<string, string> {
+  if (status !== 'draft') return {}
+  return { 'x-preview-secret': process.env.PREVIEW_SECRET ?? '' }
+}
+
 interface StrapiResponse<T> {
   data: T
   meta: {
@@ -78,7 +84,9 @@ export async function fetchBlogPostBySlug(
     params.set('status', 'draft')
   }
 
-  const response = await fetch(`${STRAPI_URL}/api/blog-posts?${params}`)
+  const response = await fetch(`${STRAPI_URL}/api/blog-posts?${params}`, {
+    headers: previewHeaders(status),
+  })
   if (!response.ok) throw new Error('Failed to fetch blog post')
 
   const json: StrapiResponse<BlogPost[]> = await response.json()
@@ -268,7 +276,9 @@ export async function fetchProjectBySlug(
     params.set('status', 'draft')
   }
 
-  const response = await fetch(`${STRAPI_URL}/api/projects?${params}`)
+  const response = await fetch(`${STRAPI_URL}/api/projects?${params}`, {
+    headers: previewHeaders(status),
+  })
   if (!response.ok) throw new Error('Failed to fetch project')
 
   const json: StrapiResponse<Project[]> = await response.json()

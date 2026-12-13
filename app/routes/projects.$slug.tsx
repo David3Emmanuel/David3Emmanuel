@@ -3,6 +3,7 @@ import { Link, data } from 'react-router'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { env } from '../lib/env'
+import { isPreviewRequest } from '../lib/preview.server'
 import { fetchProfile, fetchProjectBySlug } from '../lib/strapi'
 import type { Project } from '../lib/types'
 
@@ -83,8 +84,7 @@ export function headers() {
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
-  const cookieHeader = request.headers.get('Cookie') ?? ''
-  const isPreview = cookieHeader.includes('preview_mode=draft')
+  const isPreview = await isPreviewRequest(request)
 
   const [project, profile] = await Promise.all([
     fetchProjectBySlug(params.slug, isPreview ? 'draft' : undefined),

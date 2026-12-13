@@ -9,6 +9,7 @@ import Footer from '../components/Footer'
 import LikeButton from '../components/LikeButton'
 import CommentSection from '../components/CommentSection'
 import NewsletterSignup from '../components/NewsletterSignup'
+import { isPreviewRequest } from '../lib/preview.server'
 import { handleNewsletterSubmission } from '../lib/newsletter'
 import {
   fetchBlogPostBySlug,
@@ -62,8 +63,7 @@ export function headers() {
 export async function loader({ params, request }: Route.LoaderArgs) {
   const { slug } = params
 
-  const cookieHeader = request.headers.get('Cookie') ?? ''
-  const isPreview = cookieHeader.includes('preview_mode=draft')
+  const isPreview = await isPreviewRequest(request)
 
   const [post, postStat, comments, project] = await Promise.all([
     fetchBlogPostBySlug(slug, isPreview ? 'draft' : undefined),
